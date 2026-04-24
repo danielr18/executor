@@ -144,11 +144,11 @@ export const syncFromConfig = (
   Effect.gen(function* () {
     const config = loadConfigSync(configPath);
     if (!config?.sources?.length) {
-      console.log(`[config-sync] ${configPath} missing or empty, skipping`);
+      console.error(`[config-sync] ${configPath} missing or empty, skipping`);
       return;
     }
 
-    console.log(
+    console.error(
       `[config-sync] syncing ${config.sources.length} source(s) from ${configPath}`,
     );
 
@@ -172,5 +172,5 @@ export const syncFromConfig = (
     );
 
     const ok = results.filter(Boolean).length;
-    console.log(`[config-sync] ${ok}/${results.length} source(s) synced`);
+    console.error(`[config-sync] ${ok}/${results.length} source(s) synced`);
   });
