@@ -54,6 +54,7 @@ import { Command, Options, Args } from "@effect/cli";
 import { BunContext, BunRuntime } from "@effect/platform-bun";
 import { FetchHttpClient, FileSystem, HttpApiClient, Path as PlatformPath } from "@effect/platform";
 import * as Effect from "effect/Effect";
+import * as Logger from "effect/Logger";
 import * as Option from "effect/Option";
 import * as Cause from "effect/Cause";
 
@@ -1336,6 +1337,12 @@ const program = (isCallHelpInvocation
   : runCli(process.argv)
 ).pipe(
   Effect.provide(BunContext.layer),
+  // Route all Effect logs to stderr so MCP stdio JSON-RPC framing on stdout
+  // stays clean (e.g. keychain-unavailable warning corrupted the initialize
+  // response when stdout was the default sink).
+  Effect.provide(
+    Logger.replace(Logger.defaultLogger, Logger.withConsoleError(Logger.logfmtLogger)),
+  ),
   Effect.catchAllCause((cause) =>
     Effect.sync(() => {
       if (shouldPrintVerboseErrors(process.argv)) {
