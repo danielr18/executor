@@ -421,13 +421,6 @@ export const createExecutorMcpServer = <E extends Cause.YieldableError>(
       } else {
         resumeTool.enable();
       }
-      console.error(
-        "[executor] MCP capability snapshot",
-        JSON.stringify({
-          ...capabilitySnapshot(server),
-          resumeEnabled: !supportsManagedElicitation(server),
-        }),
-      );
       debugLog("tool.visibility", {
         clientCapabilities: server.server.getClientCapabilities() ?? null,
         elicitationSupport: getElicitationSupport(server),

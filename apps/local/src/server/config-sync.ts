@@ -148,11 +148,7 @@ export const syncFromConfig = (
       return;
     }
 
-    console.error(
-      `[config-sync] syncing ${config.sources.length} source(s) from ${configPath}`,
-    );
-
-    const results = yield* Effect.forEach(
+    yield* Effect.forEach(
       config.sources,
       (source) =>
         addSourceFromConfig(executor, source).pipe(
@@ -170,7 +166,4 @@ export const syncFromConfig = (
       // so concurrent addSpec calls race on BEGIN.
       { concurrency: 1 },
     );
-
-    const ok = results.filter(Boolean).length;
-    console.error(`[config-sync] ${ok}/${results.length} source(s) synced`);
   });
